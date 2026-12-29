@@ -1,14 +1,13 @@
-# Render Blueprint: one free web service and one paid Postgres database
-# (basic-256mb, 1 GB disk). The workspace's single free database slot is
-# already used by another project.
-# The React app, the API and the job queue worker all run in
-# the web service, because Render's free plan has no background workers or
-# cron jobs.
+# Render Blueprint: one paid web service (starter) and one paid Postgres
+# database (basic-256mb, 1 GB disk). The workspace's free quota is already
+# used by other projects.
+# The React app, the API and the job queue worker all run in the one web
+# service, to keep the demo to a single service.
 services:
   - type: web
     name: loan-portal-sentry-demo
     runtime: node
-    plan: free
+    plan: starter
     region: singapore
     buildCommand: npm run render-build
     startCommand: npm start
