@@ -343,8 +343,13 @@ const STORAGE_BYTES_PER_SEC = 700 * 1024;
 
 api.post("/documents", loadCustomer, express.raw({ type: () => true, limit: "25mb" }), async (req, res) => {
   const filename = String(req.query.filename || "document.pdf").slice(0, 120);
-  const size = Buffer.isBuffer(req.body) ? req.body.length : 0;
-  if (!size) throw new ValidationError("Empty upload");
+  const received = Buffer.isBuffer(req.body) ? req.body.length : 0;
+  if (!received) throw new ValidationError("Empty upload");
+  // The two sample links send a small placeholder and state the size they
+  // stand for, so the walkthrough takes the same time on a slow connection.
+  // A real file chosen from the computer is measured as received.
+  const declared = Number(req.query.sample_bytes);
+  const size = Number.isInteger(declared) && declared > received && declared <= 25 * 1048576 ? declared : received;
   const doc = (await query("insert into documents (customer_id, filename, size_bytes, status) values ($1, $2, $3, 'UPLOADING') returning id", [req.customer.id, filename, size])).rows[0];
   Sentry.setTags({ "upload.size_mb": (size / 1048576).toFixed(1) });
 

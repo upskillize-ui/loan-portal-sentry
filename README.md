@@ -45,9 +45,14 @@ its tables by itself when the version changes.
 3. When asked, paste `SENTRY_DSN_BACKEND` and `SENTRY_DSN_FRONTEND`. The three
    source-map values can stay empty.
 
-Render's free plan: the service sleeps after 15 minutes without traffic and
-takes about a minute to wake, so open the site before presenting. The free
-database expires 30 days after creation; a new one is filled automatically.
+`render.yaml` uses paid plans: the `starter` web service and a `basic-256mb`
+Postgres database with a 1 GB disk, both in Singapore. The service does not
+sleep and the database does not expire. Both are billed monthly until they
+are deleted in the Render dashboard. To use Render's free plan instead, set
+both `plan` values to `free`; the service then sleeps after 15 minutes without
+traffic and the database expires 30 days after creation.
+
+The live demo is at https://loan-portal-sentry-demo-dotp.onrender.com
 
 ## One-time setup in Sentry
 
@@ -92,7 +97,9 @@ from the browser.
 
 Not tested here:
 
-- **The Render deployment.**
+- **Sentry's side of the Render deployment.** All 15 scenarios were rehearsed
+  on the deployed site and behave as DEMO-GUIDE.md describes. Whether each
+  event appears in Sentry was not checked from there.
 - **Sentry's own screens.** The N+1 issue (loan book) and Web Vitals scores
   (EMI calculator) are produced by Sentry from the data the app sends. The data
   was verified; the Sentry screens were not.

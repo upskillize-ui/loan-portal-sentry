@@ -1,6 +1,6 @@
 # Presenter guide: 15 scenarios in the order to perform them
 
-Site: `http://localhost:4000` on your laptop, or your Render address.
+Site: https://loan-portal-sentry-demo-dotp.onrender.com on Render, or `http://localhost:4000` on your laptop.
 Sentry: two projects, `loan-portal-frontend` and `loan-portal-backend`.
 Set the environment filter to `development` on your laptop, `production` on Render.
 
@@ -11,6 +11,7 @@ or use Sentry's search.
 ## Before you start
 
 1. Open the site, click **Back office**, then **Settings**, then **Restore sample data**.
+   Click **OK** in the confirmation box and wait for "Sample data restored."
 2. Click **Open the customer site** (bottom left) to return to the home page.
 3. Open Sentry in a second browser window, on the **Issues** page.
 4. Rehearsing? Open `/?replay=off` once so rehearsals do not use your 50 monthly
@@ -132,6 +133,10 @@ Sentry usually shows an issue within 10 to 30 seconds. Refresh the Issues page.
 
 The form's session lasts 2 minutes and is never renewed. Steps 10 to 13 take longer
 than that, which is what makes this scenario work.
+
+**Check the clock before you finish this step.** If you return to the Apply tab less
+than 2 minutes after opening it, the application is simply accepted and nothing is
+sent to Sentry. If in doubt, talk for another half minute first.
 
 ---
 

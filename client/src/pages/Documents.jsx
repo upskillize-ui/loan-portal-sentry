@@ -31,12 +31,13 @@ export default function Documents() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const upload = async (blob, filename) => {
+  const upload = async (blob, filename, sampleBytes) => {
     setBusy(true);
     setMessage(null);
+    const sample = sampleBytes ? `&sample_bytes=${sampleBytes}` : "";
     // The response status is never checked: a timeout from the server still
     // ends in a green "Upload complete" message.
-    await fetch(`/api/documents?filename=${encodeURIComponent(filename)}`, { method: "POST", headers: { "content-type": "application/octet-stream" }, body: blob }).catch(() => {});
+    await fetch(`/api/documents?filename=${encodeURIComponent(filename)}${sample}`, { method: "POST", headers: { "content-type": "application/octet-stream" }, body: blob }).catch(() => {});
     setMessage(`Upload complete: ${filename}`);
     setBusy(false);
     load();
@@ -51,7 +52,7 @@ export default function Documents() {
           {busy && <span className="muted"><span className="spinner" /> Uploading…</span>}
         </div>
         <p className="muted small">
-          No file to hand? Use a sample: <button className="linkish" disabled={busy} onClick={() => upload(new Blob([new Uint8Array(1.2 * 1048576)]), "salary-slip-november.pdf")}>salary slip (1 MB)</button> or <button className="linkish" disabled={busy} onClick={() => upload(new Blob([new Uint8Array(6 * 1048576)]), "bank-statement-12-months.pdf")}>12-month bank statement (6 MB)</button>.
+          No file to hand? Use a sample: <button className="linkish" disabled={busy} onClick={() => upload(new Blob([new Uint8Array(1024)]), "salary-slip-november.pdf", Math.round(1.2 * 1048576))}>salary slip (1 MB)</button> or <button className="linkish" disabled={busy} onClick={() => upload(new Blob([new Uint8Array(1024)]), "bank-statement-12-months.pdf", 6 * 1048576)}>12-month bank statement (6 MB)</button>.
         </p>
         {message && <div className="notice">{message}</div>}
       </div>
