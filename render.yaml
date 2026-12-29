@@ -1,0 +1,39 @@
+# Render Blueprint: one free web service and one free Postgres database.
+# The React app, the API and the job queue worker all run in
+# the web service, because Render's free plan has no background workers or
+# cron jobs.
+services:
+  - type: web
+    name: loan-portal-sentry-demo
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: loan-portal-db
+          property: connectionString
+      - key: SENTRY_ENVIRONMENT
+        value: production
+      - key: APP_VERSION
+        value: "1.0.0"
+      # Asked for when the Blueprint is created:
+      - key: SENTRY_DSN_BACKEND
+        sync: false
+      - key: SENTRY_DSN_FRONTEND
+        sync: false
+      # Optional, for readable frontend stack traces:
+      - key: SENTRY_AUTH_TOKEN
+        sync: false
+      - key: SENTRY_ORG
+        sync: false
+      - key: SENTRY_PROJECT_FRONTEND
+        value: loan-portal-frontend
+
+databases:
+  - name: loan-portal-db
+    plan: free
+    databaseName: loanportal

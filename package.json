@@ -1,0 +1,17 @@
+{
+  "name": "loan-portal-sentry-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Loan website with 15 real bugs for a Sentry demo",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "render-build": "npm --prefix server ci && npm --prefix client ci --include=dev && npm --prefix client run build",
+    "start": "node --import ./server/src/instrument.js server/src/index.js",
+    "start:local": "node --env-file=.env --import ./server/src/instrument.js server/src/index.js",
+    "db": "docker compose up -d db"
+  }
+}
